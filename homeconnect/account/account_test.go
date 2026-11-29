@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net/http"
+	"net/http/httptrace"
 	"net/url"
 	"reflect"
 	"strings"
@@ -188,6 +190,48 @@ func TestLoginsNotTaken(t *testing.T) {
 	if _, err = client.Appliances(t.Context(), account.Session{}); !errors.Is(err, account.ErrArgument) {
 		t.Errorf("Appliances with no session = %v, want ErrArgument", err)
 	}
+}
+
+// TestOwnConnections: the connections of a client given no HTTP are its
+// own. The idle connections of the process's transport closed, as any
+// other part of a program may, the client's next request goes on the
+// connection its last one left.
+func TestOwnConnections(t *testing.T) {
+	t.Parallel()
+
+	api, client := started(t)
+	session := signedIn(t, api, client)
+
+	shared, ok := http.DefaultTransport.(*http.Transport)
+	if !ok {
+		t.Fatalf("the default transport is a %T", http.DefaultTransport)
+	}
+
+	// The transport keeps a connection only once it saw the request
+	// written, and waits for that a set time: on a machine slow enough,
+	// one request may dial again. Three in a row do not.
+	for range 3 {
+		if _, err := client.Appliances(t.Context(), session); err != nil {
+			t.Fatal(err)
+		}
+
+		shared.CloseIdleConnections()
+
+		kept := false
+		ctx := httptrace.WithClientTrace(t.Context(), &httptrace.ClientTrace{
+			GotConn: func(got httptrace.GotConnInfo) { kept = got.Reused },
+		})
+
+		if _, err := client.Appliances(ctx, session); err != nil {
+			t.Fatal(err)
+		}
+
+		if kept {
+			return
+		}
+	}
+
+	t.Error("the process's idle connections closed, the client's own was closed with them")
 }
 
 // TestAnswers: an account asked in the wrong region says so; a list that
