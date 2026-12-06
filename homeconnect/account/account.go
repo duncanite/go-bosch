@@ -83,7 +83,8 @@ type Options struct {
 	// account's, each a scheme and a host: empty are the region's.
 	Login  string
 	Assets string
-	// HTTP sends the requests. Nil is a client that follows no redirect.
+	// HTTP sends the requests. Nil is a client that follows no redirect,
+	// on connections of its own.
 	HTTP Doer
 }
 
@@ -124,7 +125,16 @@ func New(options Options) (*Client, error) {
 	}
 
 	if client.http == nil {
+		// Never the default transport as it is: it is the whole process's,
+		// and whoever closes its idle connections can break a request of
+		// this client that is under way.
+		transport := http.DefaultTransport
+		if standard, ok := transport.(*http.Transport); ok {
+			transport = standard.Clone()
+		}
+
 		client.http = &http.Client{
+			Transport:     transport,
 			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 		}
 	}
