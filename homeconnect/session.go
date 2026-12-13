@@ -329,13 +329,18 @@ func (s *Session) Identity() json.RawMessage {
 func (s *Session) Close() error {
 	const patience = time.Second
 
-	_ = s.conn.WriteControl(
-		websocket.CloseMessage,
-		websocket.FormatCloseMessage(websocket.CloseNormalClosure, ""),
-		time.Now().Add(patience),
-	)
+	// The reason is kept before the appliance is told: its answer to the
+	// closing frame ends the reading, which would say the connection lost.
+	if s.conclude(ErrClosed) {
+		_ = s.conn.WriteControl(
+			websocket.CloseMessage,
+			websocket.FormatCloseMessage(websocket.CloseNormalClosure, ""),
+			time.Now().Add(patience),
+		)
 
-	s.fail(ErrClosed)
+		_ = s.conn.Close()
+	}
+
 	s.ended.Wait()
 
 	return nil
@@ -481,19 +486,25 @@ func (s *Session) beat() {
 
 // fail ends the session with its reason, once.
 func (s *Session) fail(reason error) {
+	if s.conclude(reason) {
+		_ = s.conn.Close()
+	}
+}
+
+// conclude keeps the reason the session ends, and says whether it is the
+// one kept: the first is. The connection is the caller's to close.
+func (s *Session) conclude(reason error) bool {
 	s.mu.Lock()
+	defer s.mu.Unlock()
 
 	if s.err != nil {
-		s.mu.Unlock()
-
-		return
+		return false
 	}
 
 	s.err = reason
 	close(s.done)
-	s.mu.Unlock()
 
-	_ = s.conn.Close()
+	return true
 }
 
 // greeting is how a client names itself to an appliance. The order of its
