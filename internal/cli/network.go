@@ -10,7 +10,7 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	mdns "github.com/forkcloser/go-mdns"
+	mdns "go.farcloser.world/mdns"
 
 	"github.com/duncanite/go-bosch/homeconnect"
 	"github.com/duncanite/go-bosch/internal/terminal"
