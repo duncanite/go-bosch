@@ -17,7 +17,7 @@ import (
 	"time"
 
 	"github.com/alecthomas/kong"
-	"github.com/forkcloser/go-mdns/transport"
+	"go.farcloser.world/mdns/transport"
 
 	"github.com/duncanite/go-bosch/homeconnect"
 	"github.com/duncanite/go-bosch/homeconnect/account"

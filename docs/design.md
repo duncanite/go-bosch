@@ -134,7 +134,7 @@ API is not taken: it puts BSH's cloud in the path of every reading, under a dail
   host has one Multicast DNS responder, and it belongs to the program, not to a library.
   `Recognize` is the knowledge, with no socket; `Find` is the search, through a `Browser`
   declared here in this module's own terms, which names no Multicast DNS library. The
-  command has the program's, [go-mdns](https://github.com/forkcloser/go-mdns), and a
+  command has the program's, [go-mdns](https://github.com/corecloser/go-mdns), and a
   lint rule keeps it to `internal/cli`.
 - **An appliance is its Home Connect id.** It is what the announcement carries and what a
   profile names the appliance by. An instance of the service with no id is not taken for

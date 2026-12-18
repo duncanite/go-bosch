@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/forkcloser/go-mdns/mdnstest"
+	"go.farcloser.world/mdns/mdnstest"
 
 	"github.com/duncanite/go-bosch/homeconnect/homeconnecttest"
 	"github.com/duncanite/go-bosch/internal/cli"
