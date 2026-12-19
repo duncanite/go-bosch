@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"text/tabwriter"
 
-	"github.com/mycophonic/primordium/filesystem"
+	"go.farcloser.world/filesystem"
 
 	"github.com/duncanite/go-bosch/homeconnect/account"
 	"github.com/duncanite/go-bosch/homeconnect/profile"
