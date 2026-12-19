@@ -6,7 +6,7 @@ require (
 	github.com/alecthomas/kong v1.17.0
 	github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4
 	github.com/mycophonic/primordium v0.15.1
-	go.farcloser.world/mdns v0.0.0-20261219190034-7bf28c2bddd2
+	go.farcloser.world/mdns v0.0.0-20261219205612-c6ac7a8cc43c
 )
 
 require (
