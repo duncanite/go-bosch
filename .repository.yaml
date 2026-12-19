@@ -1,0 +1,13 @@
+description: "A Go library and command for BSH Home Connect appliances (Bosch, Siemens, Thermador, Gaggenau) on the LAN, with no cloud at run time: discovery, state, values, program control and live changes"
+topics:
+  - bosch
+  - cli
+  - gaggenau
+  - go
+  - golang
+  - home-automation
+  - home-connect
+  - local-control
+  - siemens
+  - smart-home
+  - thermador
