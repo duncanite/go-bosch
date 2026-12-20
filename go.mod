@@ -5,8 +5,8 @@ go 1.27.0
 require (
 	github.com/alecthomas/kong v1.17.0
 	github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4
-	github.com/mycophonic/primordium v0.15.2-0.20261219210527-25e17bed18f3
-	go.farcloser.world/filesystem v0.0.0-20261219205646-f9554e278a01
+	github.com/mycophonic/primordium v0.15.2-0.20261220211553-9afed52ab471
+	go.farcloser.world/filesystem v0.0.0-20261220203248-2ace80c5b8cd
 	go.farcloser.world/mdns v0.0.0-20261219205612-c6ac7a8cc43c
 	go.farcloser.world/xhttp v0.0.0-20261220203217-fe314a21817a
 )
