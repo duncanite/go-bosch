@@ -8,7 +8,7 @@ require (
 	github.com/mycophonic/primordium v0.15.2-0.20261219210527-25e17bed18f3
 	go.farcloser.world/filesystem v0.0.0-20261219205646-f9554e278a01
 	go.farcloser.world/mdns v0.0.0-20261219205612-c6ac7a8cc43c
-	go.farcloser.world/xhttp v0.0.0-20261219210155-61fac6337e76
+	go.farcloser.world/xhttp v0.0.0-20261220203217-fe314a21817a
 )
 
 require (
