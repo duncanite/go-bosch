@@ -73,11 +73,13 @@ golangci:
         rules:
           main:
             # What the module is built on: the house application toolkit,
-            # the CLI framework and the mDNS library for the command, and
-            # the library that carries the WebSocket's frames; the rules
-            # below keep each of the last two to its place.
+            # xhttp, filesystem, the CLI framework and the mDNS library for
+            # the command, and the library that carries the WebSocket's
+            # frames; the rules below keep each of the last two to its place.
             allow:
               - github.com/mycophonic/primordium
+              - go.farcloser.world/filesystem
+              - go.farcloser.world/xhttp
               - github.com/alecthomas/kong
               - go.farcloser.world/mdns
               - github.com/gorilla/websocket
