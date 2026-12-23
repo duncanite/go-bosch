@@ -6,7 +6,7 @@ require (
 	github.com/alecthomas/kong v1.17.0
 	github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4
 	github.com/mycophonic/primordium v0.15.2-0.20261223041018-c5954d137335
-	go.farcloser.world/filesystem v0.0.0-20261221025635-c320308c7e17
+	go.farcloser.world/filesystem v0.0.0-20261223080325-26492b042f76
 	go.farcloser.world/mdns v0.0.0-20261221050207-3e6b8accb2d1
 	go.farcloser.world/xhttp v0.0.0-20261223013743-af09ead96bf5
 )
