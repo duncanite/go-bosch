@@ -7,7 +7,7 @@ require (
 	github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4
 	github.com/mycophonic/primordium v0.15.2-0.20261223111944-2bba1b554386
 	go.farcloser.world/filesystem v0.0.0-20261223080325-26492b042f76
-	go.farcloser.world/mdns v0.0.0-20261221050207-3e6b8accb2d1
+	go.farcloser.world/mdns v0.0.0-20261223170002-ece2bfa15d14
 	go.farcloser.world/xhttp v0.0.0-20261223070533-e80043457bf7
 )
 
