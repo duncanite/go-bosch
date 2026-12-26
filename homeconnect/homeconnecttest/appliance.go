@@ -187,6 +187,12 @@ func (c *client) say(text []byte) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 
+	c.write(text)
+}
+
+// write seals a text and sends it, for a caller that holds the client's
+// lock.
+func (c *client) write(text []byte) {
 	frame, err := c.seal.Seal(text)
 	if err != nil {
 		return
@@ -437,9 +443,16 @@ func (a *Appliance) session(writer http.ResponseWriter, request *http.Request) {
 		panic(err)
 	}
 
+	one := &client{conn: conn, seal: seal}
+
+	// Held from before the client is listed until its opening is written:
+	// Say reaches every listed client from other goroutines, and a client
+	// takes the first message it reads for its opening.
+	one.mu.Lock()
+
 	a.mu.Lock()
 	a.sessions++
-	one := &client{conn: conn, session: a.sessions, seal: seal}
+	one.session = a.sessions
 	a.clients = append(a.clients, one)
 	version := a.offered["ei"]
 	a.mu.Unlock()
@@ -457,10 +470,11 @@ func (a *Appliance) session(writer http.ResponseWriter, request *http.Request) {
 
 	const opening = 1000
 
-	one.say(written(homeconnect.Message{
+	one.write(written(homeconnect.Message{
 		Session: one.session, ID: opening, Resource: initial, Version: version, Action: homeconnect.Post,
 		Data: written([]map[string]any{{"edMsgID": FirstID}}),
 	}))
+	one.mu.Unlock()
 
 	for first := true; ; first = false {
 		_, frame, readErr := conn.ReadMessage()
