@@ -226,8 +226,12 @@ func TestFromArchive(t *testing.T) {
 	)
 
 	parsed, err := profile.FromArchive(whole)
-	if err != nil || len(parsed.Features()) != 12 {
-		t.Fatalf("FromArchive = %v, with %d features", err, len(parsed.Features()))
+	if err != nil {
+		t.Fatalf("FromArchive: %v", err)
+	}
+
+	if len(parsed.Features()) != 12 {
+		t.Fatalf("FromArchive gives %d features, want 12", len(parsed.Features()))
 	}
 
 	// Of two descriptions in one archive, the first is the appliance's.
